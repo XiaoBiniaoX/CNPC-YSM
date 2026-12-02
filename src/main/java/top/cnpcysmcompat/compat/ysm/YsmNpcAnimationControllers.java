@@ -23,10 +23,13 @@ import com.elfmcys.yesstevemodel.oOOO0Oo0O00oo0O0oO0OooO0;
 import com.elfmcys.yesstevemodel.oOooOOOOo0O0O0o00ooo000o;
 import com.elfmcys.yesstevemodel.ooOo0OoOoo0ooOOoOO0o000O;
 import it.unimi.dsi.fastutil.objects.Object2ReferenceMap;
+import net.minecraft.core.Direction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Pose;
+import net.minecraft.world.phys.AABB;
 import top.cnpcysmcompat.compat.animation.NpcPoseSource.Action;
+import top.cnpcysmcompat.compat.pathfinding.NpcSurfaceAttachment;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -157,7 +160,9 @@ final class YsmNpcAnimationControllers {
 
     private static O0oOo0OoO0O0o0000o0O00o0 mainState(
             LivingEntity entity, OO00O0o0OooOOOo00OO00o00<YsmNpcAnimatable> event) {
-        float speed = walkSpeed(entity);
+        boolean preview = YsmFacade.isPreview();
+        Direction support = preview ? null : NpcSurfaceAttachment.supportNormal(entity);
+        float speed = preview ? 0.0F : walkSpeed(entity, support);
         if (entity.isDeadOrDying()) return playMain(entity, event, "death", PLAY_ONCE);
         if (entity.isAutoSpinAttack()) return playMain(entity, event, "riptide", LOOP);
         if (entity.getPose() == Pose.SLEEPING) return playMain(entity, event, "sleep", LOOP);
@@ -165,7 +170,7 @@ final class YsmNpcAnimationControllers {
         if (entity.getPose() == Pose.SWIMMING) {
             return playMain(entity, event, speed > MIN_SPEED ? "climb" : "climbing", LOOP);
         }
-        if (entity.onClimbable()) {
+        if (!preview && support == null && entity.onClimbable()) {
             double vertical = entity.getY() - entity.yo;
             return playMain(entity, event, vertical > 0 ? "ladder_up"
                     : vertical < 0 ? "ladder_down" : "ladder_stillness", LOOP);
@@ -173,14 +178,15 @@ final class YsmNpcAnimationControllers {
         if (entity.getPose() == Pose.FALL_FLYING && entity.isFallFlying()) {
             return playMain(entity, event, "elytra_fly", LOOP);
         }
-        if (entity.isInWater() && !entity.onGround()) return playMain(entity, event, "swim_stand", LOOP);
+        boolean grounded = preview || support != null || hasGroundSupport(entity);
+        if (entity.isInWater() && !grounded) return playMain(entity, event, "swim_stand", LOOP);
         if (entity.hurtTime > 0) return playMain(entity, event, "attacked", PLAY_ONCE);
-        if (!entity.onGround() && !entity.isInWater()) return playMain(entity, event, "jump", LOOP);
-        if (entity.onGround() && entity.getPose() == Pose.CROUCHING) {
+        if (!grounded && !entity.isInWater()) return playMain(entity, event, "jump", LOOP);
+        if (grounded && entity.getPose() == Pose.CROUCHING) {
             return playMain(entity, event, speed > MIN_SPEED ? "sneak" : "sneaking", LOOP);
         }
-        if (entity.onGround() && entity.isSprinting()) return playMain(entity, event, "run", LOOP);
-        return playMain(entity, event, entity.onGround() && speed > MIN_SPEED ? "walk" : "idle", LOOP);
+        if (grounded && entity.isSprinting()) return playMain(entity, event, "run", LOOP);
+        return playMain(entity, event, grounded && speed > MIN_SPEED ? "walk" : "idle", LOOP);
     }
 
     private static O0oOo0OoO0O0o0000o0O00o0 playMain(
@@ -194,10 +200,25 @@ final class YsmNpcAnimationControllers {
         return state == null ? play(event, animation, loop) : state;
     }
 
-    private static float walkSpeed(LivingEntity entity) {
+    private static float walkSpeed(LivingEntity entity, Direction support) {
         double dx = entity.getX() - entity.xo;
+        double dy = entity.getY() - entity.yo;
         double dz = entity.getZ() - entity.zo;
-        return (float) Math.sqrt(dx * dx + dz * dz);
+        return (float) Math.sqrt(switch (support == null ? Direction.Axis.Y : support.getAxis()) {
+            case X -> dy * dy + dz * dz;
+            case Y -> dx * dx + dz * dz;
+            case Z -> dx * dx + dy * dy;
+        });
+    }
+
+    private static boolean hasGroundSupport(LivingEntity entity) {
+        if (entity.onGround()) return true;
+        // Spawn/reset may precede the first ground update. Test only the thin foot pad,
+        // so a nearby wall or ceiling cannot turn a genuine fall into grounded motion.
+        AABB box = entity.getBoundingBox();
+        AABB feet = new AABB(box.minX, box.minY - 0.01D, box.minZ,
+                box.maxX, box.minY, box.maxZ);
+        return entity.level().getBlockCollisions(entity, feet).iterator().hasNext();
     }
 
     private static O0oOo0OoO0O0o0000o0O00o0 vehicleState(
