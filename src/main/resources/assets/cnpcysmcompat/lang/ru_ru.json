@@ -1,0 +1,19 @@
+{
+  "item.cnpcysmcompat.npc_ysm_appearance_wand": "Жезл внешнего вида NPC YSM",
+  "cnpcysmcompat.gui.select_model": "Выбрать модель YSM",
+  "cnpcysmcompat.gui.unload_model": "Снять модель YSM",
+  "cnpcysmcompat.editor.title": "Внешний вид NPC YSM",
+  "cnpcysmcompat.editor.wheel": "Колесо",
+  "cnpcysmcompat.editor.no_model": "Сначала выберите модель YSM для этого NPC",
+  "cnpcysmcompat.editor.unsupported_manifest": "Модель ещё не загружена; данные колеса пока недоступны",
+  "cnpcysmcompat.editor.unsupported_form": "Недопустимый тип поля, путь переменной или диапазон значений",
+  "cnpcysmcompat.editor.empty": "У этой модели нет действий в колесе",
+  "cnpcysmcompat.editor.stop": "Остановить анимацию",
+  "cnpcysmcompat.editor.back": "Назад",
+  "cnpcysmcompat.editor.root": "Корень",
+  "cnpcysmcompat.editor.path": "Путь: %s",
+  "cnpcysmcompat.editor.none": "[ Нет ]",
+  "cnpcysmcompat.editor.saved": "Настройки сохраняются автоматически и синхронизируются с другими игроками",
+  "cnpcysmcompat.editor.hint": "Внешнее кольцо: анимации/категории   Внутреннее: настройки",
+  "cnpcysmcompat.editor.unsupported_radio": "Этот вариант содержит неподдерживаемые выражения"
+}

@@ -1,0 +1,19 @@
+{
+  "item.cnpcysmcompat.npc_ysm_appearance_wand": "NPC-YSM外观编辑魔杖",
+  "cnpcysmcompat.gui.select_model": "选择 YSM 模型",
+  "cnpcysmcompat.gui.unload_model": "卸载 YSM 模型",
+  "cnpcysmcompat.editor.title": "NPC YSM 外观编辑",
+  "cnpcysmcompat.editor.wheel": "官方轮盘",
+  "cnpcysmcompat.editor.no_model": "请先为该 NPC 设置 YSM 模型",
+  "cnpcysmcompat.editor.unsupported_manifest": "此模型尚未加载，暂时无法读取轮盘配置",
+  "cnpcysmcompat.editor.unsupported_form": "此表单的类型、变量路径或数值范围无效",
+  "cnpcysmcompat.editor.empty": "该模型没有轮盘条目",
+  "cnpcysmcompat.editor.stop": "停止动画",
+  "cnpcysmcompat.editor.back": "返回",
+  "cnpcysmcompat.editor.root": "根目录",
+  "cnpcysmcompat.editor.path": "路径：%s",
+  "cnpcysmcompat.editor.none": "[ 无 ]",
+  "cnpcysmcompat.editor.saved": "配置自动保存并同步给其他玩家",
+  "cnpcysmcompat.editor.hint": "外圈：动画/分类  内圈：设置",
+  "cnpcysmcompat.editor.unsupported_radio": "该选项包含不支持的表达式"
+}

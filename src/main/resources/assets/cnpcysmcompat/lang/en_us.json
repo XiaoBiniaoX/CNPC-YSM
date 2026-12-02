@@ -1,0 +1,19 @@
+{
+  "item.cnpcysmcompat.npc_ysm_appearance_wand": "NPC YSM Appearance Wand",
+  "cnpcysmcompat.gui.select_model": "Select YSM Model",
+  "cnpcysmcompat.gui.unload_model": "Unload YSM Model",
+  "cnpcysmcompat.editor.title": "NPC YSM Appearance",
+  "cnpcysmcompat.editor.wheel": "Wheel",
+  "cnpcysmcompat.editor.no_model": "Assign a YSM model to this NPC first",
+  "cnpcysmcompat.editor.unsupported_manifest": "This model has not loaded; wheel metadata is not available yet",
+  "cnpcysmcompat.editor.unsupported_form": "Invalid form type, variable path, or numeric range",
+  "cnpcysmcompat.editor.empty": "This model declares no wheel entries",
+  "cnpcysmcompat.editor.stop": "Stop animation",
+  "cnpcysmcompat.editor.back": "Back",
+  "cnpcysmcompat.editor.root": "Root",
+  "cnpcysmcompat.editor.path": "Path: %s",
+  "cnpcysmcompat.editor.none": "[ None ]",
+  "cnpcysmcompat.editor.saved": "Settings save automatically and sync to other players",
+  "cnpcysmcompat.editor.hint": "Outer ring: animation/group   Inner ring: settings",
+  "cnpcysmcompat.editor.unsupported_radio": "This option contains unsupported expressions"
+}

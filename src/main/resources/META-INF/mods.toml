@@ -1,0 +1,83 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+
+license="All Rights Reserved"
+
+[[mods]]
+modId="cnpcysmcompat"
+version="1.0.0"
+displayName="CNPC YSM Compat"
+displayURL="https://space.bilibili.com/353609880"
+authors="CNPC YSM Compat contributors"
+description='''Integrates Yes Steve Model with CustomNPCs NPCs.'''
+
+# 基础依赖
+[[dependencies.cnpcysmcompat]]
+    modId="forge"
+    mandatory=true
+    versionRange="[47,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.cnpcysmcompat]]
+    modId="minecraft"
+    mandatory=true
+    versionRange="[1.20.1,1.21)"
+    ordering="NONE"
+    side="BOTH"
+
+# CustomNPCs 依赖
+[[dependencies.cnpcysmcompat]]
+    modId="customnpcs"
+    mandatory=true
+    versionRange="[1,)"
+    ordering="NONE"
+    side="BOTH"
+
+[[dependencies.cnpcysmcompat]]
+    modId="yes_steve_model"
+    mandatory=false
+    versionRange="[2.6.5,2.7)"
+    ordering="AFTER"
+    side="CLIENT"
+
+[[dependencies.cnpcysmcompat]]
+    modId="cnpcplus"
+    mandatory=true
+    versionRange="[4.2.0,)"
+    ordering="AFTER"
+    side="BOTH"
+
+[[dependencies.cnpcysmcompat]]
+    modId="bettercombat"
+    mandatory=false
+    versionRange="[1.9,2)"
+    ordering="AFTER"
+    side="CLIENT"
+
+[[dependencies.cnpcysmcompat]]
+    modId="playeranimator"
+    mandatory=false
+    versionRange="[1,2)"
+    ordering="AFTER"
+    side="CLIENT"
+
+[[dependencies.cnpcysmcompat]]
+    modId="cnpcgun"
+    mandatory=false
+    versionRange="[1,)"
+    ordering="AFTER"
+    side="CLIENT"
+
+[[dependencies.cnpcysmcompat]]
+    modId="cnpccombat"
+    mandatory=false
+    versionRange="[1.7,)"
+    ordering="AFTER"
+    side="CLIENT"
+
+[[mixins]]
+    config="mixins.cnpcysmcompat.json"
+
+[[mixins]]
+    config="mixins.cnpcysmcompat-ysm.json"

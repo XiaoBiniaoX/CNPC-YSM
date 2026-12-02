@@ -1,0 +1,21 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "top.cnpcysmcompat.mixin.ysm",
+  "plugin": "top.cnpcysmcompat.mixin.YsmMixinPlugin",
+  "compatibilityLevel": "JAVA_17",
+  "refmap": "cnpcysmcompat.refmap.json",
+  "mixins": [],
+  "client": [
+    "YsmModelCardMixin",
+    "YsmPlayerModelScreenMixin",
+    "YsmSelectorCloseMixin",
+    "YsmAnimationRequestMixin",
+    "YsmControllerSampleMixin",
+    "YsmBetterCombatQueryMixin",
+    "YsmTaczAimingMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
